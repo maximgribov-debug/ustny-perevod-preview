@@ -11,16 +11,9 @@ menu.addEventListener('click',event=>{const open=navigation.classList.toggle('op
 navigation.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&navigation.classList.contains('open')){closeMenu();menu.focus();}});
 const dialog=document.getElementById('request-dialog');
-const form=document.getElementById('request-form');
-const result=document.getElementById('result');
-const contact=document.getElementById('contact');
-const phoneError=document.getElementById('phone-error');
-const requestEmail=document.getElementById('request-email');
 let returnFocus=null;
 document.querySelectorAll('[data-request]').forEach(button=>button.addEventListener('click',event=>{
  returnFocus=button;
- result.hidden=true;
- showPhoneError('');
  closeMenu();dialog.showModal();document.body.classList.add('modal-open');
  if(event.detail)move(dialog,{opacity:[.2,1],transform:['translateY(18px)','translateY(0px)']},{duration:.26});
 }));
@@ -28,36 +21,6 @@ document.querySelector('.close').addEventListener('click',()=>dialog.close());
 document.querySelector('.cancel').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('close',()=>{document.body.classList.remove('modal-open');if(returnFocus)returnFocus.focus({preventScroll:true});});
 dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close();});
-function showPhoneError(message){
- phoneError.textContent=message;
- phoneError.hidden=!message;
- if(message)contact.setAttribute('aria-invalid','true');
- else contact.removeAttribute('aria-invalid');
-}
-contact.addEventListener('input',()=>showPhoneError(''));
-form.addEventListener('input',()=>{result.hidden=true;});
-form.addEventListener('submit',event=>{
- event.preventDefault();
- const phone=contact.value.trim();
- const digits=phone.replace(/[^0-9]/g,'');
- let message='';
- if(!phone)message='Укажите номер телефона.';
- else if(!/^\+?[0-9().\s-]+$/.test(phone)||digits.length<7||digits.length>15)message='Введите номер телефона из 7–15 цифр.';
- showPhoneError(message);
- if(message){
-  contact.focus();
-  return;
- }
- const data=new FormData(form);
- const rows=[['Телефон',phone],['Комментарий',data.get('task').trim()],['Услуга',returnFocus?.dataset.request]];
- const summary=rows.filter(([,value])=>value).map(([label,value])=>label+': '+value).join('\n');
- document.getElementById('result-text').textContent=summary;
- const subject=encodeURIComponent('Заявка на обратный звонок');
- const body=encodeURIComponent('Здравствуйте! Прошу перезвонить мне.\r\n\r\n'+summary.replace(/\r?\n/g,'\r\n'));
- requestEmail.href='mailto:msk@roid.ru?subject='+subject+'&body='+body;
- result.hidden=false;
- document.getElementById('result-title').focus();
-});
 const scenarios={
  meeting:{title:'Переговоры с партнёрами',copy:'Деловые обсуждения, презентации и встречи с зарубежными коллегами. Укажите тему и состав участников, чтобы обсудить формат перевода.',recommendation:'Подходящий вариант: последовательный перевод.',service:'Последовательный перевод',image:'meeting.png',alt:'Иллюстрация: переговоры с участием переводчика'},
  event:{title:'Многоязычное мероприятие',copy:'Конференции, форумы, обучение и корпоративные события. Для расчёта пригодятся программа, языки, число залов и продолжительность.',recommendation:'Подходящий вариант: синхронный перевод. При необходимости добавим оборудование.',service:'Синхронный перевод',image:'hero-documentary.jpg',alt:'Переводчики на конференции. Фото Dean Calma / IAEA'},

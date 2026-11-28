@@ -9,7 +9,7 @@
 <meta name="description" content="Бюро переводов РОЙД. Устный перевод на переговорах, конференциях, GMP-инспекциях и пусконаладочных работах в России и за рубежом.">
 <title>Устный перевод | РОЙД · УстныйПеревод.РФ</title>
 <link rel="preload" href="Материалы/Дизайн%20главной/manrope.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="Материалы/Дизайн%20главной/home.css?v=roid-2">
+<link rel="stylesheet" href="Материалы/Дизайн%20главной/home.css?v=callback-bitrix">
 </head>
 <body id="top">
 <a class="skip" href="#main">Перейти к содержанию</a>
@@ -104,7 +104,7 @@
  </div></div></section>
 
  <section data-component="RequestCta" class="closing container-wide" id="request" aria-labelledby="closing-title"><div><h2 id="closing-title" data-enter>Нужен переводчик?</h2><p data-enter>Оставьте телефон. Наш менеджер вам перезвонит, поможет выбрать формат и сообщит стоимость.</p></div><button class="button button-dark" type="button" data-request>Заказать звонок<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></section>
- <noscript><div class="container no-script">Для формы нужен JavaScript. Можно также <a href="mailto:msk@roid.ru">написать в РОЙД</a> или позвонить в ближайший офис.</div></noscript>
+ <noscript><div class="container no-script">Для формы нужен JavaScript. Позвоните в московский офис РОЙД по номеру <a href="tel:+74959337216">+7 (495) 933-72-16</a>.</div></noscript>
 </main>
 <footer data-component="SiteFooter" class="site-footer" id="contacts"><div class="container">
  <div class="footer-top"><h2>Контакты РОЙД</h2><a href="https://roid.ru/contacts">Адреса офисов</a></div>
@@ -118,20 +118,13 @@
  <div class="footer-note"><p>Версия для оценки. Иллюстрация на главной создана с помощью ИИ.</p><p>Фото конференции: <a href="https://commons.wikimedia.org/wiki/File:Interpreters_(01113765)_(9840848393).jpg">Dean Calma / IAEA</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>. Кадрирование при показе.</p></div>
 </div></footer>
 
-<dialog data-component="RequestDialog" id="request-dialog" aria-labelledby="request-title" aria-describedby="request-demo"><div class="dialog-content">
+<dialog data-component="RequestDialog" id="request-dialog" aria-labelledby="request-title"><div class="dialog-content">
  <div class="dialog-head"><h2 id="request-title">Заказать обратный звонок</h2><button class="close" type="button" aria-label="Закрыть форму"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
- <p class="demo-note" id="request-demo">Оставьте номер телефона для обратного звонка. Форма подготовит письмо, которое вы сможете отправить из своей почты.</p>
- <form id="request-form" method="dialog" autocomplete="off" novalidate>
- <div data-component="ContactFields" class="fields">
- <label class="field">Телефон (обязательно)<input id="contact" name="phone" type="tel" inputmode="tel" placeholder="+7 900 000-00-00" aria-describedby="phone-error" autocomplete="tel" required autofocus></label>
- <p class="field-error" id="phone-error" hidden></p>
- <label class="field">Комментарий (необязательно)<textarea name="task" rows="3" placeholder="Если хотите, коротко опишите задачу"></textarea></label>
- </div>
- <div class="dialog-actions"><button class="button" type="submit">Подготовить заявку</button><button class="text-button cancel" type="button">Вернуться к странице</button></div>
- </form>
- <section class="result" id="result" hidden><h3 tabindex="-1" id="result-title" aria-describedby="result-note">Черновик заявки на звонок</h3><p id="result-text"></p><p id="result-note">Чтобы передать заявку, откройте подготовленное письмо и отправьте его из своей почты.</p><div class="dialog-actions"><a class="button" id="request-email">Отправить запрос через свою почту</a></div></section>
+ <script data-b24-form="inline/10/uol1zm" data-skip-moving="true">(function(w,d,u){var s=d.createElement('script');s.async=true;s.src=u+'?'+(Date.now()/180000|0);var h=d.getElementsByTagName('script')[0];h.parentNode.insertBefore(s,h);})(window,document,'https://bx.lm.roid.ru/upload/crm/form/loader_10_uol1zm.js');</script>
+ <p class="demo-note">Если форма не открылась, позвоните в московский офис по номеру <a href="tel:+74959337216">+7 (495) 933-72-16</a>.</p>
+ <div class="dialog-actions"><button class="text-button cancel" type="button">Вернуться к странице</button></div>
 </div></dialog>
 <script src="Материалы/Дизайн%20главной/motion.js"></script>
-<script src="Материалы/Дизайн%20главной/home.js?v=callback-2-fields"></script>
+<script src="Материалы/Дизайн%20главной/home.js?v=callback-bitrix"></script>
 </body>
 </html>
