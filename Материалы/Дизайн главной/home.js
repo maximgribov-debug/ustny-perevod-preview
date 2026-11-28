@@ -11,6 +11,14 @@ menu.addEventListener('click',event=>{const open=navigation.classList.toggle('op
 navigation.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&navigation.classList.contains('open')){closeMenu();menu.focus();}});
 const dialog=document.getElementById('request-dialog');
+function mountBitrixWindows(){
+ const windows=document.body.querySelector(':scope > .b24-window-mounts');
+ if(windows)dialog.append(windows);
+}
+// Bitrix mounts consent windows on body, where a modal dialog makes them inert.
+const bitrixWindowsObserver=new MutationObserver(mountBitrixWindows);
+bitrixWindowsObserver.observe(document.body,{childList:true});
+mountBitrixWindows();
 let returnFocus=null;
 document.querySelectorAll('[data-request]').forEach(button=>button.addEventListener('click',event=>{
  returnFocus=button;
@@ -19,6 +27,12 @@ document.querySelectorAll('[data-request]').forEach(button=>button.addEventListe
 }));
 document.querySelector('.close').addEventListener('click',()=>dialog.close());
 document.querySelector('.cancel').addEventListener('click',()=>dialog.close());
+dialog.addEventListener('cancel',event=>{
+ const closeConsent=dialog.querySelector('.b24-window-popup-on-top .b24-window-close');
+ if(!closeConsent?.getClientRects().length)return;
+ event.preventDefault();
+ closeConsent.click();
+});
 dialog.addEventListener('close',()=>{document.body.classList.remove('modal-open');if(returnFocus)returnFocus.focus({preventScroll:true});});
 dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close();});
 const scenarios={
