@@ -104,3 +104,7 @@ dialog{border:0;padding:0;width:min(690px,calc(100% - 40px));max-height:90dvh;ba
   .wordmark, .wordmark .brand-domain { gap: 7px; }
   .wordmark .brand-domain { font-size: 13px; padding-left: 7px; }
 }
+
+.request-agreement { margin-top: 18px; font-size: 14px; line-height: 1.6; }
+.request-agreement summary { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.request-agreement p { margin-top: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
