@@ -12,7 +12,6 @@ navigation.querySelectorAll('a').forEach(link=>link.addEventListener('click',clo
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&navigation.classList.contains('open')){closeMenu();menu.focus();}});
 const dialog=document.getElementById('request-dialog');
 const form=document.getElementById('request-form');
-const service=document.getElementById('service');
 const result=document.getElementById('result');
 const contact=document.getElementById('contact');
 const phoneError=document.getElementById('phone-error');
@@ -20,8 +19,6 @@ const requestEmail=document.getElementById('request-email');
 let returnFocus=null;
 document.querySelectorAll('[data-request]').forEach(button=>button.addEventListener('click',event=>{
  returnFocus=button;
- service.value=button.dataset.request;
- if(service.selectedIndex===-1)service.selectedIndex=0;
  result.hidden=true;
  showPhoneError('');
  closeMenu();dialog.showModal();document.body.classList.add('modal-open');
@@ -52,7 +49,7 @@ form.addEventListener('submit',event=>{
   return;
  }
  const data=new FormData(form);
- const rows=[['Услуга',service.value],['Телефон',phone],['Имя',data.get('name').trim()],['Задача',data.get('task').trim()]];
+ const rows=[['Телефон',phone],['Комментарий',data.get('task').trim()],['Услуга',returnFocus?.dataset.request]];
  const summary=rows.filter(([,value])=>value).map(([label,value])=>label+': '+value).join('\n');
  document.getElementById('result-text').textContent=summary;
  const subject=encodeURIComponent('Заявка на обратный звонок');

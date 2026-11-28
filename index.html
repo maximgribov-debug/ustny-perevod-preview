@@ -125,19 +125,13 @@
  <div data-component="ContactFields" class="fields">
  <label class="field">Телефон (обязательно)<input id="contact" name="phone" type="tel" inputmode="tel" placeholder="+7 900 000-00-00" aria-describedby="phone-error" autocomplete="tel" required autofocus></label>
  <p class="field-error" id="phone-error" hidden></p>
- <label class="field">Услуга<select name="service" id="service"><option>Помогите выбрать</option><option>Синхронный перевод</option><option>Последовательный перевод</option><option>Шушутаж</option><option>Сопровождение</option><option>Онлайн и гибридный перевод</option><option>Телефонный перевод</option><option>Оборудование и поддержка</option><option>Корпоративное обслуживание</option><option>GMP-инспекция</option><option>Пусконаладочные работы</option><option>Партнёрство</option></select></label>
- <details class="extra optional-fields"><summary>Добавить имя или описание задачи</summary>
-  <div class="fields">
-   <label class="field">Ваше имя<input name="name" autocomplete="given-name"></label>
-   <label class="field">Кратко о задаче<textarea name="task" placeholder="Например, переговоры с партнёрами"></textarea></label>
-  </div>
- </details>
+ <label class="field">Комментарий (необязательно)<textarea name="task" rows="3" placeholder="Если хотите, коротко опишите задачу"></textarea></label>
  </div>
  <div class="dialog-actions"><button class="button" type="submit">Подготовить заявку</button><button class="text-button cancel" type="button">Вернуться к странице</button></div>
  </form>
  <section class="result" id="result" hidden><h3 tabindex="-1" id="result-title" aria-describedby="result-note">Черновик заявки на звонок</h3><p id="result-text"></p><p id="result-note">Чтобы передать заявку, откройте подготовленное письмо и отправьте его из своей почты.</p><div class="dialog-actions"><a class="button" id="request-email">Отправить запрос через свою почту</a></div></section>
 </div></dialog>
 <script src="Материалы/Дизайн%20главной/motion.js"></script>
-<script src="Материалы/Дизайн%20главной/home.js?v=roid-2"></script>
+<script src="Материалы/Дизайн%20главной/home.js?v=callback-2-fields"></script>
 </body>
 </html>
