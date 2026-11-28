@@ -14,24 +14,52 @@ const dialog=document.getElementById('request-dialog');
 const form=document.getElementById('request-form');
 const service=document.getElementById('service');
 const result=document.getElementById('result');
+const contact=document.getElementById('contact');
+const phoneError=document.getElementById('phone-error');
+const requestEmail=document.getElementById('request-email');
 let returnFocus=null;
 document.querySelectorAll('[data-request]').forEach(button=>button.addEventListener('click',event=>{
- returnFocus=button;service.value=button.dataset.request||'Помогите выбрать';result.hidden=true;closeMenu();dialog.showModal();document.body.classList.add('modal-open');
+ returnFocus=button;
+ service.value=button.dataset.request;
+ if(service.selectedIndex===-1)service.selectedIndex=0;
+ result.hidden=true;
+ showPhoneError('');
+ closeMenu();dialog.showModal();document.body.classList.add('modal-open');
  if(event.detail)move(dialog,{opacity:[.2,1],transform:['translateY(18px)','translateY(0px)']},{duration:.26});
 }));
 document.querySelector('.close').addEventListener('click',()=>dialog.close());
 document.querySelector('.cancel').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('close',()=>{document.body.classList.remove('modal-open');if(returnFocus)returnFocus.focus({preventScroll:true});});
 dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close();});
-const contact=document.getElementById('contact');
-document.getElementById('contact-method').addEventListener('change',event=>{const email=event.target.value==='email';contact.type=email?'email':'tel';contact.inputMode=email?'email':'tel';document.getElementById('contact-label').textContent=email?'Электронная почта *':'Телефон *';});
-const task=document.getElementById('task');
-const taskError=document.getElementById('task-error');
-task.addEventListener('input',()=>{task.setCustomValidity('');taskError.hidden=true;task.removeAttribute('aria-invalid');});
+function showPhoneError(message){
+ phoneError.textContent=message;
+ phoneError.hidden=!message;
+ if(message)contact.setAttribute('aria-invalid','true');
+ else contact.removeAttribute('aria-invalid');
+}
+contact.addEventListener('input',()=>showPhoneError(''));
+form.addEventListener('input',()=>{result.hidden=true;});
 form.addEventListener('submit',event=>{
- event.preventDefault();const empty=!task.value.trim();task.setCustomValidity(empty?'Кратко опишите задачу':'');taskError.hidden=!empty;if(empty)task.setAttribute('aria-invalid','true');if(!form.reportValidity())return;
- const data=new FormData(form);const rows=[['Услуга',data.get('service')],['Контакт',data.get('contact')],['Задача',String(data.get('task')).trim()],['Компания',data.get('company')],['Имя',data.get('name')],['С какого языка',data.get('from')],['На какой язык',data.get('to')],['Дата',data.get('date')],['Продолжительность',data.get('duration')],['Формат',data.get('format')],['Место или платформа',data.get('place')],['Оборудование',data.get('equipment')]];
- document.getElementById('result-text').textContent=rows.filter(row=>row[1]).map(row=>row[0]+': '+row[1]).join('\n')+'\n\nЭто пример. Данные не отправлены.';result.hidden=false;document.getElementById('result-title').focus();
+ event.preventDefault();
+ const phone=contact.value.trim();
+ const digits=phone.replace(/[^0-9]/g,'');
+ let message='';
+ if(!phone)message='Укажите номер телефона.';
+ else if(!/^\+?[0-9().\s-]+$/.test(phone)||digits.length<7||digits.length>15)message='Введите номер телефона из 7–15 цифр.';
+ showPhoneError(message);
+ if(message){
+  contact.focus();
+  return;
+ }
+ const data=new FormData(form);
+ const rows=[['Услуга',service.value],['Телефон',phone],['Имя',data.get('name').trim()],['Задача',data.get('task').trim()]];
+ const summary=rows.filter(([,value])=>value).map(([label,value])=>label+': '+value).join('\n');
+ document.getElementById('result-text').textContent=summary;
+ const subject=encodeURIComponent('Заявка на обратный звонок');
+ const body=encodeURIComponent('Здравствуйте! Прошу перезвонить мне.\r\n\r\n'+summary.replace(/\r?\n/g,'\r\n'));
+ requestEmail.href='mailto:msk@roid.ru?subject='+subject+'&body='+body;
+ result.hidden=false;
+ document.getElementById('result-title').focus();
 });
 const scenarios={
  meeting:{title:'Переговоры с партнёрами',copy:'Деловые обсуждения, презентации и встречи с зарубежными коллегами. Укажите тему и состав участников, чтобы обсудить формат перевода.',recommendation:'Подходящий вариант: последовательный перевод.',service:'Последовательный перевод',image:'meeting.png',alt:'Иллюстрация: переговоры с участием переводчика'},
