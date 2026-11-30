@@ -9,7 +9,7 @@
 <meta name="description" content="Бюро переводов РОЙД. Устный перевод на переговорах, конференциях, GMP-инспекциях и пусконаладочных работах в России и за рубежом.">
 <title>Устный перевод | РОЙД · УстныйПеревод.РФ</title>
 <link rel="preload" href="Материалы/Дизайн%20главной/manrope.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="Материалы/Дизайн%20главной/home.css?v=callback-agreement">
+<link rel="stylesheet" href="Материалы/Дизайн%20главной/home.css?v=callback-panel">
 </head>
 <body id="top">
 <a class="skip" href="#main">Перейти к содержанию</a>
@@ -115,21 +115,23 @@
  </div>
  <p>Из других городов можно обратиться в московский офис.</p>
  <nav class="footer-links" aria-label="Навигация в подвале"><a href="#top">УстныйПеревод.РФ</a><a href="#industries">Отрасли</a><a href="#coverage">Языки и география</a><a href="#pricing">Стоимость</a><a href="https://roid.ru/">Бюро РОЙД</a></nav>
- <div class="footer-note"><p>Версия для оценки. Иллюстрация на главной создана с помощью ИИ.</p><p>Фото конференции: <a href="https://commons.wikimedia.org/wiki/File:Interpreters_(01113765)_(9840848393).jpg">Dean Calma / IAEA</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>. Кадрирование при показе.</p></div>
+ <div class="footer-note"><p>Версия для оценки. Иллюстрации созданы с помощью ИИ.</p></div>
 </div></footer>
 
 <dialog data-component="RequestDialog" id="request-dialog" aria-labelledby="request-title"><div class="dialog-content">
  <div class="dialog-head"><h2 id="request-title">Заказать обратный звонок</h2><button class="close" type="button" aria-label="Закрыть форму"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
- <details class="request-agreement" id="request-agreement" hidden>
-  <summary>Текст согласия на обработку персональных данных</summary>
-  <p id="request-agreement-text"></p>
- </details>
- <script src="Материалы/Дизайн%20главной/callback-agreement.js?v=1"></script>
- <script data-b24-form="inline/10/uol1zm" data-skip-moving="true">(function(w,d,u){var s=d.createElement('script');s.async=true;s.src=u+'?'+(Date.now()/180000|0);var h=d.getElementsByTagName('script')[0];h.parentNode.insertBefore(s,h);})(window,document,'https://bx.lm.roid.ru/upload/crm/form/loader_10_uol1zm.js');</script>
- <p class="demo-note">Если форма не открылась, позвоните в московский офис по номеру <a href="tel:+74959337216">+7 (495) 933-72-16</a>.</p>
- <div class="dialog-actions"><button class="text-button cancel" type="button">Вернуться к странице</button></div>
+ <div class="request-widget" id="request-widget">
+  <p class="request-loading" id="request-loading" role="status">Загружаем форму…</p>
+  <p class="request-fallback" id="request-fallback" role="status" hidden>Не удалось загрузить форму. Позвоните в московский офис по номеру <a href="tel:+74959337216">+7 (495) 933-72-16</a>.</p>
+  <details class="request-agreement" id="request-agreement" hidden>
+   <summary>Текст согласия на обработку персональных данных</summary>
+   <p id="request-agreement-text"></p>
+  </details>
+  <script src="Материалы/Дизайн%20главной/callback-agreement.js?v=2"></script>
+  <script data-b24-form="inline/10/uol1zm" data-skip-moving="true">(function(w,d,u){var s=d.createElement('script');s.async=true;s.src=u+'?'+(Date.now()/180000|0);var h=d.getElementsByTagName('script')[0];h.parentNode.insertBefore(s,h);})(window,document,'https://bx.lm.roid.ru/upload/crm/form/loader_10_uol1zm.js');</script>
+ </div>
 </div></dialog>
 <script src="Материалы/Дизайн%20главной/motion.js"></script>
-<script src="Материалы/Дизайн%20главной/home.js?v=callback-consent"></script>
+<script src="Материалы/Дизайн%20главной/home.js?v=callback-panel"></script>
 </body>
 </html>

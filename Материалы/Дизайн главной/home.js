@@ -25,8 +25,8 @@ document.querySelectorAll('[data-request]').forEach(button=>button.addEventListe
  closeMenu();dialog.showModal();document.body.classList.add('modal-open');
  if(event.detail)move(dialog,{opacity:[.2,1],transform:['translateY(18px)','translateY(0px)']},{duration:.26});
 }));
-document.querySelector('.close').addEventListener('click',()=>dialog.close());
-document.querySelector('.cancel').addEventListener('click',()=>dialog.close());
+dialog.querySelector('.close').addEventListener('click',()=>dialog.close());
+dialog.querySelector('.cancel')?.addEventListener('click',()=>dialog.close());
 dialog.addEventListener('cancel',event=>{
  const closeConsent=dialog.querySelector('.b24-window-popup-on-top .b24-window-close');
  if(!closeConsent?.getClientRects().length)return;
@@ -37,8 +37,8 @@ dialog.addEventListener('close',()=>{document.body.classList.remove('modal-open'
 dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close();});
 const scenarios={
  meeting:{title:'Переговоры с партнёрами',copy:'Деловые обсуждения, презентации и встречи с зарубежными коллегами. Укажите тему и состав участников, чтобы обсудить формат перевода.',recommendation:'Подходящий вариант: последовательный перевод.',service:'Последовательный перевод',image:'meeting.png',alt:'Иллюстрация: переговоры с участием переводчика'},
- event:{title:'Многоязычное мероприятие',copy:'Конференции, форумы, обучение и корпоративные события. Для расчёта пригодятся программа, языки, число залов и продолжительность.',recommendation:'Подходящий вариант: синхронный перевод. При необходимости добавим оборудование.',service:'Синхронный перевод',image:'hero-documentary.jpg',alt:'Переводчики на конференции. Фото Dean Calma / IAEA'},
- visit:{title:'Деловой визит или поездка',copy:'Приём делегаций, посещение производства и выставки. Расскажите о маршруте, расписании и тематике встреч.',recommendation:'Подходящий вариант: сопровождение с переводом.',service:'Сопровождение',image:'meeting.png',alt:'Иллюстрация: деловая встреча с переводчиком'},
+ event:{title:'Многоязычное мероприятие',copy:'Конференции, форумы, обучение и корпоративные события. Для расчёта пригодятся программа, языки, число залов и продолжительность.',recommendation:'Подходящий вариант: синхронный перевод. При необходимости добавим оборудование.',service:'Синхронный перевод',image:'conference-audience.webp',alt:'Участники конференции в наушниках слушают выступление со сцены'},
+ visit:{title:'Деловой визит или поездка',copy:'Приём делегаций, посещение производства и выставки. Расскажите о маршруте, расписании и тематике встреч.',recommendation:'Подходящий вариант: сопровождение с переводом.',service:'Сопровождение',image:'factory-visit.webp',alt:'Переводчица сопровождает делегацию по цеху, пока инженер показывает производственную линию'},
  online:{title:'Встреча на расстоянии',copy:'Видеоконференции, вебинары и телефонные разговоры. Укажите способ связи и языки, если они уже определены.',recommendation:'Подходящий вариант: онлайн-перевод. Для звонка можно выбрать телефонный перевод.',service:'Онлайн и гибридный перевод',image:'online.png',alt:'Иллюстрация: переводчик во время видеовстречи'}
 };
 const tabs=[...document.querySelectorAll('[data-scenario]')];
