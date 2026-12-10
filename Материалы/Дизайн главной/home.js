@@ -22,6 +22,8 @@ mountBitrixWindows();
 let returnFocus=null;
 document.querySelectorAll('[data-request]').forEach(button=>button.addEventListener('click',event=>{
  returnFocus=button;
+ dialog.dispatchEvent(new CustomEvent('request-topic',{detail:button.dataset.request}));
+ dialog.scrollTop=0;
  closeMenu();dialog.showModal();document.body.classList.add('modal-open');
  if(event.detail)move(dialog,{opacity:[.2,1],transform:['translateY(18px)','translateY(0px)']},{duration:.26});
 }));
@@ -36,10 +38,10 @@ dialog.addEventListener('cancel',event=>{
 dialog.addEventListener('close',()=>{document.body.classList.remove('modal-open');if(returnFocus)returnFocus.focus({preventScroll:true});});
 dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close();});
 const scenarios={
- meeting:{title:'Переговоры с партнёрами',copy:'Деловые обсуждения, презентации и встречи с зарубежными коллегами. Укажите тему и состав участников, чтобы обсудить формат перевода.',recommendation:'Подходящий вариант: последовательный перевод.',service:'Последовательный перевод',image:'meeting.png',alt:'Иллюстрация: переговоры с участием переводчика'},
- event:{title:'Многоязычное мероприятие',copy:'Конференции, форумы, обучение и корпоративные события. Для расчёта пригодятся программа, языки, число залов и продолжительность.',recommendation:'Подходящий вариант: синхронный перевод. При необходимости добавим оборудование.',service:'Синхронный перевод',image:'conference-audience.webp?v=2',alt:'Мужчина и женщина в наушниках для синхронного перевода в конференц-зале'},
- visit:{title:'Деловой визит или поездка',copy:'Приём делегаций, посещение производства и выставки. Расскажите о маршруте, расписании и тематике встреч.',recommendation:'Подходящий вариант: сопровождение с переводом.',service:'Сопровождение',image:'factory-visit.webp',alt:'Переводчица сопровождает делегацию по цеху, пока инженер показывает производственную линию'},
- online:{title:'Встреча на расстоянии',copy:'Видеоконференции, вебинары и телефонные разговоры. Укажите способ связи и языки, если они уже определены.',recommendation:'Подходящий вариант: онлайн-перевод. Для звонка можно выбрать телефонный перевод.',service:'Онлайн и гибридный перевод',image:'online.png',alt:'Иллюстрация: переводчик во время видеовстречи'}
+ meeting:{title:'Переговоры с партнёрами',copy:'Деловые обсуждения, презентации и встречи с зарубежными коллегами. Укажите тему и состав участников, чтобы обсудить формат перевода.',recommendation:'Подходящий вариант: последовательный перевод.',topic:'Переговоры',image:'meeting.png',alt:'Иллюстрация: переговоры с участием переводчика'},
+ event:{title:'Многоязычное мероприятие',copy:'Конференции, форумы, обучение и корпоративные события. Для расчёта пригодятся программа, языки, число залов и продолжительность.',recommendation:'Подходящий вариант: синхронный перевод. При необходимости добавим оборудование.',topic:'Конференция',image:'conference-audience.webp?v=2',alt:'Мужчина и женщина в наушниках для синхронного перевода в конференц-зале'},
+ visit:{title:'Деловой визит или поездка',copy:'Приём делегаций, посещение производства и выставки. Расскажите о маршруте, расписании и тематике встреч.',recommendation:'Подходящий вариант: сопровождение с переводом.',topic:'Деловой визит',image:'factory-visit.webp',alt:'Переводчица сопровождает делегацию по цеху, пока инженер показывает производственную линию'},
+ online:{title:'Встреча на расстоянии',copy:'Видеоконференции, вебинары и телефонные разговоры. Укажите способ связи и языки, если они уже определены.',recommendation:'Подходящий вариант: онлайн-перевод. Для звонка можно выбрать телефонный перевод.',topic:'Онлайн-встреча',image:'online.png',alt:'Иллюстрация: переводчик во время видеовстречи'}
 };
 const tabs=[...document.querySelectorAll('[data-scenario]')];
 const panel=document.getElementById('scenario-panel');
@@ -48,7 +50,7 @@ let lastScenario='meeting';
 function selectScenario(key,animate=true){
  const data=scenarios[key];if(!data)return;
  tabs.forEach(tab=>{const selected=tab.dataset.scenario===key;tab.setAttribute('aria-selected',String(selected));tab.tabIndex=selected?0:-1;});
- panel.setAttribute('aria-labelledby','tab-'+key);document.getElementById('scenario-heading').textContent=data.title;document.getElementById('scenario-copy').textContent=data.copy;document.getElementById('scenario-recommendation').textContent=data.recommendation;document.getElementById('scenario-request').dataset.request=data.service;picture.src='Материалы/Дизайн%20главной/'+data.image;picture.alt=data.alt;
+ panel.setAttribute('aria-labelledby','tab-'+key);document.getElementById('scenario-heading').textContent=data.title;document.getElementById('scenario-copy').textContent=data.copy;document.getElementById('scenario-recommendation').textContent=data.recommendation;document.getElementById('scenario-request').dataset.request=data.topic;picture.src='Материалы/Дизайн%20главной/'+data.image;picture.alt=data.alt;
  if(animate&&key!==lastScenario){move(panel.querySelector('.scenario-text'),{opacity:[.5,1],transform:['translateY(8px)','translateY(0px)']},{duration:.24});move(picture,{opacity:[.5,1]},{duration:.24});}
  lastScenario=key;
 }
