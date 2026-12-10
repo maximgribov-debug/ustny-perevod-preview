@@ -94,10 +94,10 @@ function selectScenario(key,animate=true){
  picture.src='Материалы/Дизайн%20главной/'+data.image;
  picture.alt=data.alt;
  if(!animate||!canAnimate())return;
- move(scenarioText,{opacity:[.8,1],transform:['translateY(5px)','translateY(0px)']},{duration:.23});
+ move(scenarioText,{opacity:[.72,1],transform:['translateY(8px)','translateY(0px)']},{duration:.28});
  picture.decode().then(()=>{
   if(revision===imageRevision){
-   move(picture,{opacity:[.8,1]},{duration:.3});
+   move(picture,{opacity:[.65,1]},{duration:.36});
   }
  },()=>{});
 }
@@ -130,9 +130,9 @@ function revealOnScroll(){
    const group=element.closest('.industry-grid,.service-list,.process-list,.partners-list');
    const index=group?(staggered.get(group)||0):0;
    if(group)staggered.set(group,index+1);
-   const distance=element.matches('[data-image-enter]')?7:12;
-   move(element,{opacity:[.76,1],transform:[`translateY(${distance}px)`,'translateY(0px)']},
-    {duration:.38,delay:Math.min(index,2)*.045});
+   const distance=element.matches('[data-image-enter]')?12:20;
+   move(element,{opacity:[.58,1],transform:[`translateY(${distance}px)`,'translateY(0px)']},
+    {duration:.48,delay:Math.min(index,2)*.07});
   }
  },{threshold:.12});
  // The browser may still be scrolling to the initial fragment when this script runs.
@@ -157,6 +157,14 @@ reduced.addEventListener('change',event=>{
  ++imageRevision;
  for(const element of animations.keys())stopMotion(element);
 });
+// Keep the heading and lead image still while giving the hero controls a short entrance.
+if(!location.hash&&window.scrollY===0){
+ for(const [index,element] of document.querySelectorAll('.hero-topics,.hero-actions').entries()){
+  move(element,{opacity:[.75,1],transform:['translateY(10px)','translateY(0px)']},
+   {duration:.38,delay:index*.06});
+  element.addEventListener('focusin',()=>stopMotion(element),{once:true});
+ }
+}
 // Measure section positions after the first paint, outside the initial layout.
 requestAnimationFrame(()=>setTimeout(revealOnScroll,0));
 })();
