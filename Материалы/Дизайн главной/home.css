@@ -42,6 +42,13 @@ dialog{border:0;padding:0;width:min(690px,calc(100% - 40px));max-height:90dvh;ba
 .hero :focus-visible, .site-footer :focus-visible { outline-color: white; }
 .hero-actions { margin-top: 25px; }
 .hero .light-link { color: white; }
+.hero-topics button, .scenario-tabs button {
+  transition: background-color .18s ease, color .18s ease, transform .14s var(--ease);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .button svg, .text-button svg, .service-link svg { transition: transform .18s var(--ease); }
+  .button:hover svg, .text-button:hover svg, .service-link:hover svg { transform: translateX(3px); }
+}
 .hero-media img { object-position: 70% 37%; }
 .hero-media:after {
   background: linear-gradient(90deg, rgba(0,58,119,.98) 0%, rgba(0,67,137,.93) 27%, rgba(0,60,124,.70) 46%, transparent 70%);
